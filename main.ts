@@ -43,7 +43,7 @@ export default class MyPlugin extends Plugin {
 	onload() {
 		this.is_file_explorer_open_previously = this.is_file_explorer_open();
 
-		this.app.workspace.on('file-open', async (file) => {
+		this.registerEvent(this.app.workspace.on('file-open', async (file) => {
 			if(!file) {
 				return;
 			}
@@ -53,9 +53,9 @@ export default class MyPlugin extends Plugin {
 			{
 				this.reveal();
 			}
-		});
+		}));
 
-		this.app.workspace.on('active-leaf-change', async (leaf) => {
+		this.registerEvent(this.app.workspace.on('active-leaf-change', async (leaf) => {
 			if(!leaf) {
 				return;
 			}
@@ -76,7 +76,7 @@ export default class MyPlugin extends Plugin {
 			{
 				this.current_open_file_leaf = leaf;
 			}
-		})
+		}))
 	}
 
 	// for waiting active-leaf-change event 
